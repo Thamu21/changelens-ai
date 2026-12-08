@@ -1,0 +1,33 @@
+.venv/
+.cache/
+.cache-*.json
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+!.env.example
+data/
+uploads/
+models/
+*.db
+*.db-*
+*.sqlite*
+*.log
+node_modules/
+dist/
+*.egg-info/
+.phase7-test-temp/
+evaluation/results/
+evaluation/datasets/*heldout*
+evaluation/datasets/*sealed*
+evaluation/review/*.csv
+backups/
+AGENTS.md
+docs/screenshots/*
+!docs/screenshots/Screenshot 2026-12-08 094354.png
+!docs/screenshots/Screenshot 2026-12-08 095505.png
+!docs/screenshots/Screenshot 2026-12-08 095401.png
+!docs/screenshots/Screenshot 2026-12-08 095414.png

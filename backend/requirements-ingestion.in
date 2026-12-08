@@ -1,0 +1,6 @@
+# Keep the verified Phase 1 stack fixed while resolving Phase 2 additions.
+-c phase1-constraints.txt
+-r requirements.in
+pypdf>=5,<7
+python-docx>=1.2,<2
+python-multipart>=0.0.20,<1

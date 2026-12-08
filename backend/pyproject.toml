@@ -1,0 +1,6 @@
+# This file configures pytest; dependency declarations are requirements.in and
+# requirements-ingestion.in. Use scripts/setup_backend.py with an explicit phase.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

@@ -1,0 +1,6 @@
+# CPU torch is supplied as a direct official wheel URL by setup_retrieval.py.
+-c phase2-constraints.txt
+-r requirements-ingestion.in
+sentence-transformers>=3.4,<6
+transformers>=4.48,<6
+chromadb>=1.0,<2

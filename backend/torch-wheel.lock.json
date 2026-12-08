@@ -1,0 +1,9 @@
+{
+  "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp313-cp313-win_amd64.whl",
+  "archive_info": {
+    "hash": "sha256=086f79c78c941b428410dc15f898ce2420a4580ae6983ea314692d71ce76c619",
+    "hashes": {
+      "sha256": "086f79c78c941b428410dc15f898ce2420a4580ae6983ea314692d71ce76c619"
+    }
+  }
+}

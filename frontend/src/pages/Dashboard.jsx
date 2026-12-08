@@ -1,0 +1,18 @@
+import { Link } from 'react-router-dom';
+import { useResource } from '../hooks/useResource';
+import { Badge, Empty, Icon, PageHeading, ResourceState } from '../components/ui';
+import { date } from '../services/presentation';
+
+export default function Dashboard() {
+  const resource = useResource('/dashboard'); const data = resource.data;
+  const metrics = data ? [['Documents', data.documents, 'documents'], ['Stored versions', data.versions, 'documents'], ['Ready version indexes', data.ready_version_indexes, 'search'], ['Comparisons', data.comparisons, 'comparisons'], ['Completed analyses', data.completed_analyses, 'analyses']] : [];
+  return <><PageHeading eyebrow="Workspace overview" title="A clear view of what changed." action={<Link to="/documents" className="btn btn-primary"><Icon name="upload" /> Upload document</Link>}>Bring your documents together. Trace changes to the evidence that matters.</PageHeading>
+    <ResourceState resource={resource}>{data && <>
+      <div className="metric-grid">{metrics.map(([name, value, icon]) => <div className="metric-card" key={name}><div className="metric-label">{name}<Icon name={icon} /></div><strong>{value.toLocaleString()}</strong><small>{name === 'Ready version indexes' ? 'Includes historical versions' : 'From your local database'}</small></div>)}</div>
+      <div className="overview-banner"><div><span className="eyebrow">FROM CHANGE TO CLARITY</span><h2>Every finding starts with a source.</h2><p>Compare versions, discover related passages, and review the evidence before you act.</p></div><Link to="/comparisons" className="btn btn-outline-light">Compare versions</Link></div>
+      <div className="row g-4"><div className="col-xl-7"><section className="panel"><div className="panel-heading"><h2>Recent documents</h2><Link to="/documents">View library</Link></div>{!data.recent_documents.length ? <Empty title="Your library is ready">Upload your first document to begin.</Empty> : <div className="document-list">{data.recent_documents.map(doc => <Link key={doc.id} to={`/documents/${doc.id}`} className="document-row"><span className="file-symbol"><Icon name="documents" /></span><div><strong>{doc.title}</strong><small>{date(doc.created_at)}</small></div><Badge value={doc.status} /></Link>)}</div>}</section></div>
+      <div className="col-xl-5"><section className="panel"><div className="panel-heading"><h2>Analysis activity</h2><Link to="/analyses">View all</Link></div><p className="muted px-4">{data.running_analyses} currently running</p>{!data.recent_analyses.length ? <Empty title="No analyses yet">Start with a document version comparison.</Empty> : data.recent_analyses.map(job => <Link className="activity-row" to={`/analyses/${job.id}`} key={job.id}><Icon name="analyses" /><div><strong>Impact analysis</strong><small>{date(job.created_at)}</small></div><Badge value={job.status} /></Link>)}</section></div></div>
+      <section className="panel mt-4"><div className="panel-heading"><div><h2>Recent high-priority findings</h2><p className="muted mb-0">Advisory severity from the five most recent completed analyses with accessible reports.</p></div><button className="btn btn-sm btn-outline-secondary" onClick={resource.refresh}>Refresh overview</button></div>{!data.recent_high_priority.length ? <div className="quiet-state"><Icon name="check" /> No high-priority findings in this recent review. This does not prove all documents are unaffected.</div> : data.recent_high_priority.map(({ analysis_id, finding }) => <Link className="activity-row" to={`/reports/${analysis_id}`} key={finding.id}><Badge value="HIGH" /><div><strong>{finding.affected_document_title}</strong><small>{finding.explanation}</small></div></Link>)}</section>
+    </>}</ResourceState>
+  </>;
+}

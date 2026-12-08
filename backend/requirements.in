@@ -1,0 +1,9 @@
+# Resolve on CPython 3.13 Windows x64 with scripts/setup_backend.py.
+# Minimal Uvicorn: no reload watcher, websocket or compiled extras needed yet.
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+pydantic>=2.10,<3
+pydantic-settings>=2.7,<3
+SQLAlchemy>=2.0,<2.1
+pytest>=8.3,<10
+httpx>=0.28,<1

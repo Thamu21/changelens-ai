@@ -1,0 +1,26 @@
+{
+  "split": "development",
+  "label_source": "Hand-authored before model execution; each query has one intended source document.",
+  "documents": [
+    {"key": "leave", "title": "Planned leave", "text": "Employees must request planned leave at least 15 days in advance. Their manager approves annual vacation requests."},
+    {"key": "travel", "title": "Travel reimbursement", "text": "Staff must submit travel reimbursement claims with receipts within ten working days after returning from a business trip."},
+    {"key": "password", "title": "Account security", "text": "Employees must use multifactor authentication when signing into company accounts. Never share passwords with coworkers."},
+    {"key": "incident", "title": "Incident response", "text": "Report a suspected data breach immediately to the security response team. Preserve relevant incident logs."},
+    {"key": "equipment", "title": "Equipment return", "text": "Departing employees must return their laptop, access badge and company phone on their final working day."},
+    {"key": "support", "title": "Support escalation", "text": "Escalate unresolved critical customer tickets to the on-call support lead after one hour."},
+    {"key": "backup", "title": "Backup policy", "text": "Database backups run every night. Operations must perform a restoration test every month."},
+    {"key": "access", "title": "Visitor access", "text": "Visitors must sign in at reception and wear a visitor badge. A staff member must escort them in secure areas."},
+    {"key": "meeting", "title": "Meeting rooms", "text": "Reserve conference rooms through the shared calendar. Cancel unused room reservations promptly."},
+    {"key": "procurement", "title": "Purchasing approvals", "text": "Purchases above five thousand rupees need written approval from the department head before ordering."}
+  ],
+  "queries": [
+    {"query": "How early should I ask for vacation?", "relevant": ["leave"]},
+    {"query": "What is the deadline for claiming business trip expenses?", "relevant": ["travel"]},
+    {"query": "Which extra verification is needed to log into work accounts?", "relevant": ["password"]},
+    {"query": "Who should be told about a possible information security breach?", "relevant": ["incident"]},
+    {"query": "When do I hand back my computer if I leave the company?", "relevant": ["equipment"]},
+    {"query": "What happens to urgent customer issues that remain unresolved?", "relevant": ["support"]},
+    {"query": "How frequently should recovering a database from backup be tested?", "relevant": ["backup"]},
+    {"query": "Do guests need someone to accompany them in restricted areas?", "relevant": ["access"]}
+  ]
+}
